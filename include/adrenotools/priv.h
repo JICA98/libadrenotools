@@ -12,6 +12,7 @@ enum {
     ADRENOTOOLS_DRIVER_CUSTOM = 1 << 0,
     ADRENOTOOLS_DRIVER_FILE_REDIRECT = 1 << 1,
     ADRENOTOOLS_DRIVER_GPU_MAPPING_IMPORT = 1 << 2,
+    ADRENOTOOLS_DRIVER_KGSL_HOOK = 1 << 3, //!< Turnip on KGSL: host memory import and non-blocking timestamp polls (see src/hook/kgsl_hook.c)
 };
 
 #define ADRENOTOOLS_GPU_MAPPING_SUCCEEDED_MAGIC 0xDEADBEEF

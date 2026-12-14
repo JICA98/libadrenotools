@@ -86,6 +86,15 @@ __attribute__((visibility("default"))) void *hook_android_dlopen_ext(const char 
         LOGI("hook_android_dlopen_ext: applied libfile_redirect_hook");
     }
 
+    if (hook_params->featureFlags & ADRENOTOOLS_DRIVER_KGSL_HOOK) {
+        // Optional: without it the driver works, host memory import fails and zero-timeout
+        // timestamp polls block in the kernel.
+        if (linkernsbypass_namespace_dlopen("libkgsl_hook.so", RTLD_GLOBAL, driverNs))
+            LOGI("hook_android_dlopen_ext: applied libkgsl_hook");
+        else
+            LOGI("hook_android_dlopen_ext: failed to apply libkgsl_hook");
+    }
+
     // Use our new namespace to load the vulkan driver
     auto newExtinfo{*extinfo};
     newExtinfo.library_namespace = driverNs;
